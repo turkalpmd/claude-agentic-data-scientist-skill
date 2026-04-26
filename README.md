@@ -1,6 +1,6 @@
 # agentic-data-scientist (Claude.ai skill)
 
-A structured methodology for running end-to-end data science work inside a single Claude.ai session, packaged as an installable skill. Adapted from [K-Dense-AI/agentic-data-scientist](https://github.com/K-Dense-AI/agentic-data-scientist) (MIT). The original is a Python multi-agent framework built on Google ADK and the Claude Agent SDK; this version extracts the core agent prompts and rebinds them to a **single-Claude sequential workflow** that runs natively in Claude.ai with no API keys, no Python install, and no external infrastructure.
+A structured methodology for running end-to-end data science work inside a single Claude.ai session, packaged as an installable skill. A **single-Claude sequential workflow** that runs natively in Claude.ai with no API keys, no Python install, and no external infrastructure.
 
 ## What's in the box
 
@@ -10,21 +10,6 @@ A structured methodology for running end-to-end data science work inside a singl
 | `references/00-global-preamble.md` | Behavioral rules read once per session — statistical rigor, validation requirements, reasoning standards. Binding throughout. |
 | `references/01..11-*.md` | The 11 agent-role prompts, applied sequentially: Plan Maker → Plan Reviewer → Plan Review Confirmation → Plan Parser → (optional) Plan Generator → Coding → Coding Review → Implementation Review Confirmation → Criteria Checker → Stage Reflector → Summary. |
 | `references/domain/` | Domain-specific extensions. Currently includes bioinformatics methodology and an interactive-mode prompt for omics work. |
-
-## How it differs from the upstream
-
-The upstream framework runs **separate agents in parallel processes**, each calling the LLM independently:
-
-| Upstream component | This skill |
-|---|---|
-| Google ADK orchestration | `SKILL.md`'s sequential workflow |
-| OpenRouter (planning/review LLM) | The same Claude playing the planning role in-session |
-| Anthropic API + Claude Agent SDK (coding) | Claude.ai's native code execution tool |
-| Claude Code CLI | Code execution + file tools |
-| `claude-scientific-skills` (auto-cloned, 120+ skills) | User-installed Claude.ai skills |
-| `.env` API keys | Not needed |
-
-The trade-off: this version cannot run agents in parallel and lacks the upstream's MCP server integration. The benefit: it works out of the box in Claude.ai with no setup.
 
 ## Workflow at a glance
 
@@ -85,10 +70,6 @@ This skill defines methodology, not domain expertise. Pair it with:
 - **`docx`/`pptx`/`xlsx`** (Claude.ai native) — for formal deliverable formats.
 - **Domain skills** the user has installed (BioPython, scanpy, PyDESeq2 wrappers, etc.) — the skill recommends them when relevant but proceeds with what's installed.
 
-## Attribution
-
-Adapted from [K-Dense-AI/agentic-data-scientist](https://github.com/K-Dense-AI/agentic-data-scientist), released under the MIT License. The original copyright notice is preserved in [`LICENSE`](./LICENSE). For the full framework with parallel agent execution, MCP tool access, and the auto-cloned `claude-scientific-skills` library, install the upstream package via `pip install agentic-data-scientist` and configure the required API keys.
-
 ## License
 
-MIT — see [`LICENSE`](./LICENSE).
+Adapted work, distributed under the MIT License. The original copyright notice is preserved in [`LICENSE`](./LICENSE).

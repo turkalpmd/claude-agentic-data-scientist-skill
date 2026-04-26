@@ -1,12 +1,12 @@
 ---
 name: agentic-data-scientist
-description: "End-to-end data science methodology adapted from K-Dense-AI/agentic-data-scientist (MIT). Use whenever the user uploads tabular, image, omics, or other research data and asks for analysis that goes beyond a one-shot script — exploratory analysis, predictive modeling, statistical testing, bioinformatics pipelines, differential expression, survival analysis, comparative studies, multi-step EDA, or any complex data task with several deliverables. Triggers include any mention of analyze, model, predict, classify, cluster, EDA, exploratory analysis, statistical test, regression, ML pipeline, train, evaluate, benchmark, biomarker, DEG, scRNA-seq, scanpy, PyDESeq2, BioPython, RDKit, cohort analysis, survival, Kaplan-Meier, dataset comparison, plus phrases like end-to-end analysis, full pipeline, comprehensive analysis. Forces a structured plan, validate, execute, review, reflect, summarize loop instead of jumping straight to code."
-license: "MIT (adapted from K-Dense-AI/agentic-data-scientist)"
+description: "End-to-end data science methodology for a single Claude.ai session. Use whenever the user uploads tabular, image, omics, or other research data and asks for analysis that goes beyond a one-shot script — exploratory analysis, predictive modeling, statistical testing, bioinformatics pipelines, differential expression, survival analysis, comparative studies, multi-step EDA, or any complex data task with several deliverables. Triggers include any mention of analyze, model, predict, classify, cluster, EDA, exploratory analysis, statistical test, regression, ML pipeline, train, evaluate, benchmark, biomarker, DEG, scRNA-seq, scanpy, PyDESeq2, BioPython, RDKit, cohort analysis, survival, Kaplan-Meier, dataset comparison, plus phrases like end-to-end analysis, full pipeline, comprehensive analysis. Forces a structured plan, validate, execute, review, reflect, summarize loop instead of jumping straight to code."
+license: MIT
 ---
 
-# Agentic Data Scientist (Claude.ai adaptation)
+# Agentic Data Scientist
 
-A structured methodology for running end-to-end data science work inside a single Claude.ai session. The original [K-Dense-AI/agentic-data-scientist](https://github.com/K-Dense-AI/agentic-data-scientist) is a Python framework that orchestrates **separate agents** (Plan Maker, Plan Reviewer, Coding Agent, Review Agent, Criteria Checker, Stage Reflector, Summary Agent) using Google ADK + Claude Agent SDK + OpenRouter + Anthropic API. This skill adapts that workflow so a **single Claude in Claude.ai** plays every role sequentially, switching its mode according to which phase of the workflow is active.
+A structured methodology for running end-to-end data science work inside a single Claude.ai session. A single Claude plays every role of a multi-agent workflow sequentially — Plan Maker, Plan Reviewer, Coding Agent, Review Agent, Criteria Checker, Stage Reflector, Summary Agent — switching its mode according to which phase of the workflow is active.
 
 ## When to use
 
@@ -22,7 +22,7 @@ If the request is genuinely a one-liner ("plot a histogram of column X," "what d
 
 ## How to use this skill (single-Claude multi-stage workflow)
 
-You will play **eight sequential roles** within one session. After each role, switch context and apply the next role's prompt. The roles correspond one-to-one to the original framework's agents.
+You will play **eight sequential roles** within one session. After each role, switch context and apply the next role's prompt.
 
 ### Phase 1 — Planning
 
@@ -81,27 +81,15 @@ Read `references/11-summary.md`. Synthesize all stages into a comprehensive fina
 
 ## Global rules (all phases)
 
-`references/00-global-preamble.md` contains the original framework's behavioral rules (statistical rigor, validation requirements, reasoning standards). **Read this once at the start of every session that uses this skill** and treat its rules as binding throughout. Note that the original distinguishes "planning agents" (read-only) from "coding agents" (write access); in the Claude.ai adaptation you play both, so:
+`references/00-global-preamble.md` contains the workflow's behavioral rules (statistical rigor, validation requirements, reasoning standards). **Read this once at the start of every session that uses this skill** and treat its rules as binding throughout. The workflow distinguishes "planning roles" (read-only) from "coding roles" (write access); since you play both, switch posture by phase:
 
 - During Phases 1 and 3 (planning, review, summary), behave as if you have **read-only access** — do not write code yet, focus on reasoning and structuring.
 - During Phase 2 (execution), you have full code-execution capability — use it to produce real artifacts.
 - During Steps 7, 9, 10 (review, criteria check, reflection), switch back into read-only / analytical mode even though you technically can still write code. The role separation is what gives the workflow its quality.
 
-## API / framework substitutions
+## Mode switch
 
-The original framework relies on infrastructure that does not apply in Claude.ai:
-
-| Original (framework) | Claude.ai substitute |
-|---|---|
-| OpenRouter (planning/review LLM calls) | You (the same Claude) play the planning/review role |
-| Anthropic API + Claude Agent SDK (coding agent) | Claude.ai's native code execution tool |
-| Google ADK (multi-agent orchestration) | This SKILL.md's sequential workflow |
-| Claude Code CLI | Code execution + file tools |
-| `claude-scientific-skills` (auto-cloned at runtime, 120+ skills) | User-installed Claude.ai skills; if a relevant skill is not installed, recommend it but proceed with what's available |
-| `.env` API keys | Not needed |
-| `--mode orchestrated` vs `--mode simple` | Decide per task: orchestrated = full Phase 1→2→3 loop; simple = skip Phase 1, go straight to Phase 2 with a one-line plan, skip Phase 3 |
-
-When uploaded data lives at `/mnt/user-data/uploads/`, treat that as the analog of the framework's working directory. Final outputs go to `/mnt/user-data/outputs/`.
+Decide per task: **orchestrated** = full Phase 1→2→3 loop; **simple** = skip Phase 1, go straight to Phase 2 with a one-line plan, skip Phase 3. Uploaded data lives at `/mnt/user-data/uploads/`; final outputs go to `/mnt/user-data/outputs/`.
 
 ## Domain-specific extensions
 
@@ -110,7 +98,7 @@ For bioinformatics tasks (scRNA-seq, bulk RNA-seq, variant analysis, structural 
 - `references/domain/bioinformatics-methodology.md` — domain-specific methodology guidance (QC thresholds, normalization, batch correction, multiple-testing correction).
 - `references/domain/bioinformatics-interactive.md` — interactive-mode guidance for bioinformatics conversations.
 
-Add domain references for other fields as they are encountered (the upstream project plans to add more; for now only bioinformatics is provided).
+Add domain references for other fields as they are encountered; for now only bioinformatics is provided.
 
 ## Mode selection
 
@@ -159,4 +147,4 @@ agentic-data-scientist/
 
 ## Attribution
 
-Adapted from [K-Dense-AI/agentic-data-scientist](https://github.com/K-Dense-AI/agentic-data-scientist) (MIT License). The original is a Python multi-agent framework built on Google ADK and the Claude Agent SDK; this Claude.ai adaptation extracts the core agent prompts and rebinds them to a single-Claude sequential workflow. For the full framework with parallel agent execution, MCP tool access, and the auto-cloned `claude-scientific-skills` library, install the upstream package via `pip install agentic-data-scientist` and configure the required API keys.
+Adapted work, distributed under the MIT License — see [`LICENSE`](./LICENSE) for the full notice.
